@@ -6,9 +6,11 @@ cents.
 This is a sample repository for [Test Elf](https://github.com/gomyway/test-elf):
 its open pull requests are there for Test Elf to check.
 
+Requires Node 22 or newer.
+
 ```bash
 npm install
-npm test
+npm test      # runs the Vitest suite
 ```
 
 ## Functions
