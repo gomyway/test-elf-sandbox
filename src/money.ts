@@ -20,3 +20,18 @@ export function parseAmount(text: string): number | null {
   const fraction = Number((match[2] ?? "0").padEnd(2, "0"));
   return whole * 100 + fraction;
 }
+
+/**
+ * Adds a tip to a bill in integer cents, rounding the tip to the nearest cent
+ * (half up). Example: addTip(1999, 15) -> 2299.
+ */
+export function addTip(cents: number, percent: number): number {
+  if (!Number.isInteger(cents) || cents < 0) {
+    throw new RangeError("cents must be a non-negative integer");
+  }
+  if (percent < 0 || percent > 100) {
+    throw new RangeError("percent must be between 0 and 100");
+  }
+  const tip = Math.round((cents * percent) / 100);
+  return cents + tip;
+}
